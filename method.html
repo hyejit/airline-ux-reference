@@ -1,0 +1,45 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>조사 기준 | 국내 항공사 UX 레퍼런스</title><link rel="stylesheet" href="assets/site.css"></head><body>
+<header class="gnb"><div class="in"><a class="logo" href="index.html">국내 항공사 UX 레퍼런스</a><nav><a href="index.html" class="">화면 갤러리</a><a href="tables.html" class="">비교표</a><a href="method.html" class="on">조사 기준</a></nav><div class="lang"><b>KO</b> <span title="영문 준비 중">EN</span></div></div></header>
+<main class="wrap">
+<div class="doc-title"><p class="kicker">METHOD</p><h1>조사 기준</h1><p class="lead">자료 수집 방식과 항공사별 시나리오</p></div>
+<h2 class="sec">1. 공통 기준</h2>
+<div class="tbl-wrap"><table class="std"><tbody>
+<tr><th>조사 대상</th><td>트리니티항공, 파라타항공, 진에어, 제주항공, 이스타항공, 대한항공, 에어로케이항공 (7개사)</td></tr>
+<tr><th>조사 환경</th><td>Desktop 1440px, 각 항공사 국문 홈페이지 (외국인 경로는 영문 사이트 포함)</td></tr>
+<tr><th>예약 시나리오</th><td>왕복, 성인1·소아1·유아1, 가능한 경우 비회원 예약. 결제 버튼 클릭 직전까지 진행</td></tr>
+<tr><th>자료 성격</th><td>캡쳐 시점 기준 화면. 이후 각 사이트 개편으로 달라질 수 있음</td></tr>
+</tbody></table></div>
+<h2 class="sec">2. 예약 플로우</h2><p class="note">메인 → 여정 검색 → 항공편·운임 선택 → 로그인/비회원 → 탑승객 정보 → 부가서비스 → 확인·약관 → 결제 직전</p>
+<div class="tbl-wrap"><table class="std"><thead><tr><th>항공사</th><th class="num">조사일</th><th>시나리오</th><th>진행 범위</th><th>미확인 항목</th></tr></thead><tbody>
+<tr><th><a href="index.html#view=flow&amp;topic=booking&amp;airline=trinity">트리니티항공</a></th><td class="num">2026-11-12</td><td>ICN→FUK 왕복(12/08~12/15), 성인1·소아1·유아1, 스마트운임, 할인코드 NOV26, 회원 로그인</td><td>05 결제 → 결제 페이지에서 &quot;결제하기&quot; 클릭 후 PG 결제창 팝업에서 정지(결제 없음, 2026-11-20 추가 확인)</td><td>-</td></tr>
+<tr><th><a href="index.html#view=flow&amp;topic=booking&amp;airline=parata">파라타항공</a></th><td class="num">2026-11-12</td><td>ICN→KIX 왕복(12/08~12/15), 성인1·소아1·유아1, 비회원 예매, 좌석·기내식·수하물 일부 선택</td><td>05 결제 → &quot;결제하기&quot; 클릭 직전</td><td>-</td></tr>
+<tr><th><a href="index.html#view=flow&amp;topic=booking&amp;airline=jinair">진에어</a></th><td class="num">2026-11-12</td><td>ICN→FUK 왕복(12/08~12/15), 성인1·소아1·유아1, 가는 편 LJ461 슈퍼로우 / 오는 편 LJ422 플렉스, 구간1 좌석팩, 비회원(SMS 인증), 총액 572,000원</td><td>4. 결제 → &quot;결제&quot; 클릭 후 카드사 인증 팝업 창에서 정지(결제 없음, 2026-11-20 추가 확인)</td><td>-</td></tr>
+<tr><th><a href="index.html#view=flow&amp;topic=booking&amp;airline=jejuair">제주항공</a></th><td class="num">2026-11-12</td><td>ICN→FUK 왕복(12/08~12/15), 성인1·소아1·유아1, 가는 편 7C1405 / 오는 편 7C1402 스탠다드, 좌석 7A·7B(왕복), 비회원(이메일+보안문자), 총액 479,100원</td><td>결제 → &quot;479,100원 결제하기&quot; 클릭 직전</td><td>-</td></tr>
+<tr><th><a href="index.html#view=flow&amp;topic=booking&amp;airline=eastarjet">이스타항공</a></th><td class="num">2026-11-12</td><td>ICN→FUK 왕복(12/08~12/15), 성인1·소아1·유아1, 가는 편 ZE649 / 오는 편 ZE646 할인 운임(특가는 회원 전용), 가는 편 밀 세트(성인)+소아 좌석, 비회원(이메일 인증), 총액 675,150원</td><td>6. 결제 → &quot;결제하기&quot; 클릭 후 PG 결제창 팝업에서 정지(결제 없음, 2026-11-20 추가 확인)</td><td>-</td></tr>
+<tr><th><a href="index.html#view=flow&amp;topic=booking&amp;airline=koreanair">대한항공</a></th><td class="num">2026-11-12</td><td>ICN→NRT 왕복(12/08~12/15), 성인1·소아1·유아1, 일반석 세이버(KE707/KE704), 회원 로그인(만 14세 미만 동반 시 로그인 필수), 좌석·초과수하물 선택</td><td>3 결제 → 결제수단(한국발행 신용/체크카드) 선택 후 &quot;결제하기&quot; 클릭 직전</td><td>-</td></tr>
+<tr><th><a href="index.html#view=flow&amp;topic=booking&amp;airline=aerok">에어로케이항공</a></th><td class="num">2026-11-12</td><td>CJJ→FUK 왕복(12/08~12/15, 인천 미취항으로 청주 출발), 성인1·소아1·유아1, 가는 편 RF332 Standard / 오는 편 RF331 Basic Lite, 가는 편 좌석 2석 + 수하물 +5kg(성인) + 기내식 1개, 회원 로그인(사용자 직접), 총액 889,500원</td><td>04. 결제 → 약관 동의 후 &quot;결제하기&quot; 클릭 직전</td><td>-</td></tr>
+</tbody></table></div>
+<h2 class="sec">3. 회원가입</h2><p class="note">진입 → 가입 유형 → 약관 동의 → 본인인증 → 정보 입력 → 가입 완료 → 가입 후 안내 (내국인·외국인 경로)</p>
+<div class="tbl-wrap"><table class="std"><thead><tr><th>항공사</th><th class="num">조사일</th><th>시나리오</th><th>진행 범위</th><th>미확인 항목</th></tr></thead><tbody>
+<tr><th><a href="index.html#view=flow&amp;topic=signup&amp;airline=trinity">트리니티항공</a></th><td class="num">2026-11-13</td><td>내국인 경로(휴대전화 본인인증) → 정보 입력 → 가입 완료. 기존 이메일 정보가 남아 있던 상태에서 본인인증 통과</td><td>가입 완료 + 환영 메일까지</td><td>-</td></tr>
+<tr><th><a href="index.html#view=flow&amp;topic=signup&amp;airline=parata">파라타항공</a></th><td class="num">2026-11-13</td><td>내국인 경로(휴대폰 본인인증) → 정보 입력 → 가입 완료</td><td>가입 완료 + 알림톡·환영 메일까지</td><td>-</td></tr>
+<tr><th><a href="index.html#view=flow&amp;topic=signup&amp;airline=jinair">진에어</a></th><td class="num">2026-11-13</td><td>내국인 경로 → 기존 회원 안내. 영문 사이트(GUAM/USD) 외국인 경로도 휴대폰 번호로 기존 회원 확인돼 차단</td><td>기존 회원 안내까지(가입 불가)</td><td>정보 입력: 기존 회원으로 가입 차단<br>가입 완료: 기존 회원으로 가입 차단<br>가입 후 안내: 기존 회원으로 가입 차단</td></tr>
+<tr><th><a href="index.html#view=flow&amp;topic=signup&amp;airline=jejuair">제주항공</a></th><td class="num">2026-11-13</td><td>내국인 경로 → 기존 회원 안내. 영문 사이트(지역 SINGAPORE) 외국인 경로를 Google 계정으로 가입 완료. 휴대폰은 +82가 없어 형식만 맞춘 더미 번호 사용</td><td>외국인 경로 가입 완료까지</td><td>가입 후 안내: 가입 후 메일·알림 미확인</td></tr>
+<tr><th><a href="index.html#view=flow&amp;topic=signup&amp;airline=eastarjet">이스타항공</a></th><td class="num">2026-11-13</td><td>내국인 경로 → 기존 회원 안내. &quot;대한민국 외 국적&quot; 탭(이메일 인증)으로 가입 완료. 1·2차 시도는 세션 만료(403)·잘못된 요청(400)으로 중단</td><td>외국인 경로 가입 완료 + 환영 메일까지</td><td>-</td></tr>
+<tr><th><a href="index.html#view=flow&amp;topic=signup&amp;airline=koreanair">대한항공</a></th><td class="num">2026-11-13</td><td>내국인 본인인증 선택 화면 + 영문(외국인) 이메일 인증 화면까지. 이메일 입력 시점에 자동화 차단으로 탭이 멈춰 진행 중단</td><td>인증 선택 화면까지(가입 미진행)</td><td>약관 동의: 미확인<br>정보 입력: 미확인<br>오류·검증 안내: 미확인<br>가입 완료: 미확인<br>가입 후 안내: 미확인</td></tr>
+<tr><th><a href="index.html#view=flow&amp;topic=signup&amp;airline=aerok">에어로케이항공</a></th><td class="num">2026-11-13</td><td>내국인 본인인증 화면까지 확인 후 외국인 경로로 정보 입력·인증 메일 발송. 가입 완료 화면은 조사 제외</td><td>외국인 경로 인증 메일까지</td><td>가입 완료: 가입 완료 화면 조사 제외<br>가입 후 안내: 가입 완료 이후 단계(조사 제외)</td></tr>
+</tbody></table></div>
+<h2 class="sec">4. 마이페이지</h2><p class="note">로그인 후 진입 → 메인 구성 → 예약 내역 → 회원정보 → 탑승객·동반자 → 혜택 → 고객 문의 → 부가 기능 (조회 화면 기준)</p>
+<div class="tbl-wrap"><table class="std"><thead><tr><th>항공사</th><th class="num">조사일</th><th>시나리오</th><th>진행 범위</th><th>미확인 항목</th></tr></thead><tbody>
+<tr><th><a href="index.html#view=flow&amp;topic=mypage&amp;airline=trinity">트리니티항공</a></th><td class="num">2026-11-13</td><td>회원가입 테스트 계정(wandererhj01) 로그인. 예약·쿠폰 내역 없음</td><td>조회 화면까지(비밀번호 재입력 이후 수정 폼·탈퇴는 미확인)</td><td>-</td></tr>
+<tr><th><a href="index.html#view=flow&amp;topic=mypage&amp;airline=parata">파라타항공</a></th><td class="num">2026-11-13</td><td>회원가입 테스트 계정(wandererhj01) 로그인. 예약·문의 내역 없음</td><td>조회·모달 화면까지(비밀번호 변경·탈퇴 확정하지 않음)</td><td>-</td></tr>
+<tr><th><a href="index.html#view=flow&amp;topic=mypage&amp;airline=jinair">진에어</a></th><td class="num">2026-11-13</td><td>사용자 기존 계정 로그인. 예약·포인트·쿠폰 내역 없음</td><td>조회 화면까지(비밀번호 확인 이후 미확인)</td><td>-</td></tr>
+<tr><th><a href="index.html#view=flow&amp;topic=mypage&amp;airline=jejuair">제주항공</a></th><td class="num">2026-11-13</td><td>사용자 기존 계정(SNS 가입, SILVER+ 등급, 포인트 보유, 취소 예약 이력) 로그인</td><td>조회 화면까지(재인증 이후 미확인)</td><td>-</td></tr>
+<tr><th><a href="index.html#view=flow&amp;topic=mypage&amp;airline=eastarjet">이스타항공</a></th><td class="num">2026-11-13</td><td>회원가입 테스트 계정(wandererhj01) 로그인. 예약·쿠폰 내역 없음</td><td>조회 화면까지(비밀번호 확인 이후 미확인, 탑승자 등록 미확정)</td><td>-</td></tr>
+<tr><th><a href="index.html#view=flow&amp;topic=mypage&amp;airline=koreanair">대한항공</a></th><td class="num">2026-11-13</td><td>사용자 기존 계정(스카이패스 클럽) 로그인. 예약·마일리지 내역 없음</td><td>조회 화면까지(비밀번호 확인 이후 미확인)</td><td>-</td></tr>
+<tr><th><a href="index.html#view=flow&amp;topic=mypage&amp;airline=aerok">에어로케이항공</a></th><td class="num">2026-11-13</td><td>사용자 기존 계정 로그인. 지난 취소 예약 이력 있음</td><td>조회 화면까지(비밀번호 확인 이후 미확인)</td><td>-</td></tr>
+</tbody></table></div></main>
+<footer class="foot"><div class="in">캡쳐 시점 기준 자료 · 결제 단계 미진행 · 갱신 2026-12-08</div></footer>
+<div id="lb" aria-hidden="true"><span class="x" title="닫기">×</span><p class="cap"></p><div class="lbnav"><button class="prev">← 이전</button><span class="cnt"></span><button class="next">다음 →</button></div><img alt=""></div>
+<script src="assets/lightbox.js"></script></body></html>
