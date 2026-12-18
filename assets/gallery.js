@@ -1,7 +1,7 @@
 (function(){
   var D=window.SITE, AIR={}, ORDER=D.airlines.map(function(a){AIR[a.id]=a;return a.id;});
   var TOP={}; D.topics.forEach(function(t){TOP[t.key]=t;});
-  var st={view:'compare',topic:'booking',step:'',airline:ORDER[0]};
+  var T0=D.topics[0].key;var st={view:'compare',topic:T0,step:'',airline:ORDER[0]};
   var openAll={};
   function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
   function rec(t,a){return D.records[t][a];}
@@ -11,14 +11,14 @@
   function count(t,k){var n=0;ORDER.forEach(function(id){steps(t,id).forEach(function(s){if(!k||s.key===k)n+=s.captures.length;});});return n;}
   function acount(t,a){var n=0;steps(t,a).forEach(function(s){n+=s.captures.length;});return n;}
   function readHash(){location.hash.replace(/^#/,'').split('&').forEach(function(p){var kv=p.split('=');if(kv[0]&&kv[1]!==undefined)st[kv[0]]=decodeURIComponent(kv[1]);});
-    if(st.view!=='flow')st.view='compare'; if(!TOP[st.topic])st.topic='booking';
+    if(st.view!=='flow')st.view='compare'; if(!TOP[st.topic])st.topic=T0;
     var keys=TOP[st.topic].steps.map(function(s){return s.key;}); if(keys.indexOf(st.step)<0)st.step=keys[0];
     if(!rec(st.topic,st.airline))st.airline=ord(st.topic)[0];}
   function go(){history.replaceState(null,'','#view='+st.view+'&topic='+st.topic+'&step='+st.step+'&airline='+st.airline);render();
     // 필터 영역이 헤더 뒤로 숨었을 때만 필터 상단으로 맞춤(보이는 상태면 스크롤 유지)
     var ft=document.getElementById('ftoggle'),fl=document.getElementById('filters'),el=(ft&&ft.offsetParent!==null)?ft:fl,hh=(document.querySelector('.gnb')||{offsetHeight:0}).offsetHeight,top=el.getBoundingClientRect().top;
     if(top<hh)window.scrollTo(0,window.scrollY+top-hh-12);}
-  function shot(t,a,c,cap){var resp=t==='responsive',ph=resp&&(cap==='w390'||cap==='mobile');return '<figure class="shot'+(resp?' rsp':'')+(ph?' phone':'')+'"><a href="assets/img/'+t+'/'+a+'/'+c.id+'.png" class="lb'+(resp&&c.full?' tall':'')+'" data-cap="'+esc(AIR[a].name+' · '+stitle(t,cap)+' · '+c.note)+'"><img loading="lazy" src="assets/thumb/'+t+'/'+a+'/'+c.id+'.jpg" alt="'+esc(AIR[a].name+' '+stitle(t,cap)+' 화면 확대 보기')+'"'+(resp?'':' onload="if(this.naturalHeight&gt;this.naturalWidth*0.9)this.parentNode.classList.add(\'tall\')"')+'></a><figcaption class="cap">'+esc(c.note)+'</figcaption></figure>';}
+  function shot(t,a,c,cap){var app=t==='app',resp=t==='responsive'||app,ph=app||(resp&&(cap==='w390'||cap==='mobile'));return '<figure class="shot'+(resp?' rsp':'')+(ph?' phone':'')+'"><a href="assets/img/'+t+'/'+a+'/'+c.id+'.png" class="lb'+(resp&&c.full?' tall':'')+'" data-cap="'+esc(AIR[a].name+' · '+stitle(t,cap)+' · '+c.note)+'"><img loading="lazy" src="assets/thumb/'+t+'/'+a+'/'+c.id+'.jpg" alt="'+esc(AIR[a].name+' '+stitle(t,cap)+' 화면 확대 보기')+'"'+(resp?'':' onload="if(this.naturalHeight&gt;this.naturalWidth*0.9)this.parentNode.classList.add(\'tall\')"')+'></a><figcaption class="cap">'+esc(c.note)+'</figcaption></figure>';}
   function chip(g,v,label,n,on,dis){return '<button class="chip'+(on?' on':'')+'" data-g="'+g+'" data-v="'+v+'" aria-pressed="'+(on?'true':'false')+'"'+(dis?' disabled':'')+'>'+esc(label)+(n!=null?'<small>'+n+'</small>':'')+'</button>';}
   function obsList(o,hideAll){if(!o.length)return '';var cut=hideAll?0:2;return '<ul class="obs clamp'+(hideAll?' c0':'')+'">'+o.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>'+(o.length>cut?'<button class="obsmore" data-c="'+(hideAll?'0':'2')+'">더보기</button>':'');}
   var FLOW={booking:1,signup:1,mypage:1};
@@ -34,7 +34,7 @@
     var t=st.topic,T=TOP[t],O=ord(t);
     function vchip(v,label,desc){var on=st.view===v;return '<button class="chip vchip'+(on?' on':'')+'" data-g="view" data-v="'+v+'" aria-pressed="'+(on?'true':'false')+'"><b>'+label+'</b><small>'+desc+'</small></button>';}
     var f='<div class="frow"><div class="lb">보기 방식</div><div class="chips vchips">'+vchip('compare','단계별 비교','한 단계를 항공사끼리 나란히')+vchip('flow','항공사별 보기','한 항공사를 첫 단계부터 순서대로')+'</div></div>';
-    f+='<div class="frow"><div class="lb">주제</div><div class="chips">'+D.topics.map(function(x){return chip('topic',x.key,x.title,count(x.key),x.key===t);}).join('')+'</div></div>';
+    if(D.topics.length>1)f+='<div class="frow"><div class="lb">주제</div><div class="chips">'+D.topics.map(function(x){return chip('topic',x.key,x.title,count(x.key),x.key===t);}).join('')+'</div></div>';
     if(st.view==='compare') f+='<div class="frow"><div class="lb">단계</div>'+stepper(t)+'</div>';
     else f+='<div class="frow"><div class="lb">항공사</div><div class="chips">'+O.map(function(id){return chip('airline',id,AIR[id].name,acount(t,id),st.airline===id);}).join('')+'</div></div>';
     document.getElementById('filters').innerHTML=f;
@@ -57,7 +57,7 @@
     } else {
       var a=st.airline, r=rec(t,a), ss=steps(t,a);
       var cmp=T.compareLabels?Object.keys(T.compareLabels).map(function(k){return '<tr><th>'+esc(T.compareLabels[k])+'</th><td>'+esc((r.compare||{})[k]||'-')+'</td></tr>';}).join(''):'';
-      out='<div class="vhead"><h2>'+esc(AIR[a].name)+' · '+esc(T.title)+'</h2><div class="meta2">조사일 '+esc(r.captured)+' · '+ss.length+'단계 · 캡처 '+acount(t,a)+'장 · <a href="'+esc(AIR[a].url)+'" target="_blank" rel="noopener">사이트 열기</a></div></div>'+
+      out='<div class="vhead"><h2>'+esc(AIR[a].name)+' · '+esc(T.title)+'</h2><div class="meta2">조사일 '+esc(r.captured)+' · '+ss.length+'단계 · 캡처 '+acount(t,a)+'장'+(t==='app'?(r.storeUrl?' · <a href="'+esc(r.storeUrl)+'" target="_blank" rel="noopener">Google Play 열기</a>':''):' · <a href="'+esc(AIR[a].url)+'" target="_blank" rel="noopener">사이트 열기</a>')+'</div></div>'+
         '<p class="scen">'+esc(r.scenario)+(r.stoppedAt?' · 진행 범위: '+esc(r.stoppedAt):'')+'</p>'+
         (cmp?'<details class="cmpbox"><summary>항목별 정리 펼치기 ('+Object.keys(T.compareLabels).length+'개 항목)</summary><div class="tbl-wrap"><table class="std"><tbody>'+cmp+'</tbody></table></div></details>':'')+
         '<div class="stepnav'+(FLOW[t]?' flow':'')+'">'+ss.map(function(s){var gi=sidx(t,s.key)+1;return '<a href="#f-'+s.key+'" class="jump">'+(FLOW[t]?gi+'. ':'')+esc(stitle(t,s.key))+'</a>';}).join('')+'</div>'+
